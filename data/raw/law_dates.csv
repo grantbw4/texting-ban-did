@@ -1,0 +1,52 @@
+state,state_abbrev,state_fips,primary_ban_date,primary_ban_year,ever_treated,notes
+Alabama,AL,01,,,0,Secondary enforcement only
+Alaska,AK,02,,,0,No handheld ban
+Arizona,AZ,04,2021-01-01,2021,1,
+Arkansas,AR,05,,,0,No handheld ban for all drivers
+California,CA,06,2008-07-01,2008,1,
+Colorado,CO,08,2025-01-01,2025,0,Outside study period (2010-2022)
+Connecticut,CT,09,2005-10-01,2005,1,
+Delaware,DE,10,2011-01-03,2011,1,
+District of Columbia,DC,11,2004-07-01,2004,1,
+Florida,FL,12,,,0,No handheld ban for all drivers
+Georgia,GA,13,2018-07-01,2018,1,Hands-Free Georgia Act
+Hawaii,HI,15,2013-07-01,2013,1,
+Idaho,ID,16,2020-07-01,2020,1,
+Illinois,IL,17,2014-01-01,2014,1,
+Indiana,IN,18,2020-07-01,2020,1,
+Iowa,IA,19,2025-07-01,2025,0,Outside study period (2010-2022)
+Kansas,KS,20,,,0,No handheld ban
+Kentucky,KY,21,,,0,No handheld ban
+Louisiana,LA,22,2025-08-01,2025,0,Outside study period (2010-2022)
+Maine,ME,23,2019-09-19,2019,1,
+Maryland,MD,24,2013-10-01,2013,1,Primary enforcement began Oct 2013
+Massachusetts,MA,25,2020-02-23,2020,1,
+Michigan,MI,26,2023-06-30,2023,0,Outside study period (2010-2022)
+Minnesota,MN,27,2019-08-01,2019,1,
+Mississippi,MS,28,,,0,No handheld ban
+Missouri,MO,29,,,0,Secondary enforcement only
+Montana,MT,30,,,0,No statewide ban
+Nebraska,NE,31,,,0,No handheld ban
+Nevada,NV,32,2012-01-01,2012,1,Warning period Oct-Dec 2011
+New Hampshire,NH,33,2015-07-01,2015,1,
+New Jersey,NJ,34,2008-03-01,2008,1,Primary enforcement began March 2008
+New Mexico,NM,35,,,0,No handheld ban
+New York,NY,36,2001-11-01,2001,1,First state with handheld ban
+North Carolina,NC,37,,,0,No handheld ban for all drivers
+North Dakota,ND,38,,,0,No handheld ban
+Ohio,OH,39,2023-04-04,2023,0,Outside study period (2010-2022)
+Oklahoma,OK,40,,,0,No handheld ban
+Oregon,OR,41,2017-10-01,2017,1,
+Pennsylvania,PA,42,2025-06-01,2025,0,Outside study period (2010-2022)
+Rhode Island,RI,44,2018-06-01,2018,1,
+South Carolina,SC,45,,,0,No handheld ban
+South Dakota,SD,46,,,0,No handheld ban
+Tennessee,TN,47,2019-07-01,2019,1,
+Texas,TX,48,,,0,No handheld ban for all drivers
+Utah,UT,49,,,0,Texting ban only
+Vermont,VT,50,2014-10-01,2014,1,
+Virginia,VA,51,2021-01-01,2021,1,
+Washington,WA,53,2017-07-23,2017,1,E-DUI Act
+West Virginia,WV,54,2013-07-01,2013,1,Primary enforcement July 2013
+Wisconsin,WI,55,,,0,No handheld ban
+Wyoming,WY,56,,,0,No statewide ban
