@@ -397,4 +397,6 @@ CAUTION:
 
 
 if __name__ == "__main__":
-    results = main()
+    # Retain the historical functions for readers of the original analysis.
+    from runpy import run_path
+    run_path(str(Path(__file__).with_name("report.py")), run_name="__main__")

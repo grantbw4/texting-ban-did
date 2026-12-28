@@ -1,7 +1,8 @@
-csdid
-pandas
-numpy
-matplotlib
+numpy==2.4.3
+pandas==3.0.1
+scipy==1.17.1
+linearmodels==7.0
+matplotlib==3.10.8
+requests==2.32.5
 seaborn
 statsmodels
-linearmodels

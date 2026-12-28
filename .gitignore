@@ -150,3 +150,5 @@ data/raw/*.xlsx
 data/raw/*.dta
 *.pkl
 *.pickle
+
+!data/raw/law_dates.csv
