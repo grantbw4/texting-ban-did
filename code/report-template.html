@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Handheld Device Bans Save Lives?</title>
+<style>
+  :root {
+    --bg: #fff;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #4a90d9;
+    --border: #e5e7eb;
+    --row-alt: #f9fafb;
+    --preferred-bg: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --info-bg: #eff6ff;
+    --info-border: #4a90d9;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.65;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 2.5rem 0 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--fg);
+  }
+  p { font-size: 0.925rem; color: #374151; margin: 0 0 0.9rem; }
+  li { font-size: 0.925rem; color: #374151; margin-bottom: 0.4rem; }
+  ul { padding-left: 1.5rem; margin: 0 0 0.9rem; }
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0.75rem 0 1.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  thead th {
+    background: #f3f4f6;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+  tbody tr.highlight { background: var(--preferred-bg); font-weight: 600; }
+  .num {
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    text-align: right;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .ci { font-size: 0.78rem; }
+  /* Plots */
+  .plot-row {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 1.5rem;
+  }
+  .plot-row figure {
+    flex: 1 1 300px;
+    margin: 0;
+  }
+  .plot-row img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: block;
+  }
+  .plot-single { margin: 1rem 0 1.5rem; }
+  .plot-single img {
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  /* Callout boxes */
+  .callout {
+    padding: 0.85rem 1.1rem;
+    border-radius: 4px;
+    margin: 1rem 0 1.25rem;
+    font-size: 0.9rem;
+  }
+  .callout.info {
+    background: var(--info-bg);
+    border-left: 3px solid var(--info-border);
+    color: #1e3a5f;
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn-border);
+    color: #78350f;
+  }
+  .callout p { color: inherit; margin: 0; font-size: 0.9rem; }
+  /* Equation */
+  .eq {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 0.75rem 0 1rem;
+    overflow-x: auto;
+  }
+  /* Notes */
+  .notes {
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 2.5rem;
+  }
+  .notes p { font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    body { padding: 1rem 0.5rem; }
+    h1 { font-size: 1.35rem; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    h3 { font-size: 0.95rem; }
+    p, li { font-size: 0.875rem; }
+    .subtitle { font-size: 0.85rem; }
+    table { font-size: 0.7rem; min-width: 480px; }
+    thead th { padding: 0.35rem 0.4rem; font-size: 0.7rem; }
+    tbody td { padding: 0.3rem 0.4rem; }
+    .num { font-size: 0.68rem; }
+    .ci { font-size: 0.65rem; }
+    .plot-row { flex-direction: column; gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Do handheld device bans actually save lives?</h1>
+<p class="subtitle">
+  A staggered difference-in-differences analysis estimating the causal effect of primary enforcement
+  handheld device laws on U.S. traffic fatalities (2010&ndash;2022).
+  Code on <a href="https://github.com/grantbw4/texting-ban-did">GitHub</a>.
+</p>
+
+<h2>Motivation</h2>
+<p>
+  I picked up <em>Freakonomics</em> recently and found myself stuck on one claim in particular: that
+  the legalization of abortion through <em>Roe v. Wade</em> was the single largest driver of the
+  dramatic drop in U.S. crime in the 1990s. The argument, from Donohue &amp; Levitt (2001), rests on a compelling natural experiment.
+  States that legalized abortion earlier — through pre-<em>Roe</em> state laws — saw crime fall
+  earlier, by roughly the same lag as the time between birth and peak criminal age. The book doesn&apos;t
+  go deep on the methodology, but the underlying logic is pure difference-in-differences: exploit
+  variation in the <em>timing</em> of a policy change to identify its causal effect.
+</p>
+<p>
+  That got me interested in trying something similar myself. I&apos;d been working through Scott
+  Cunningham&apos;s <a href="https://mixtape.scunning.com/"><em>Causal Inference: The Mixtape</em></a>,
+  which covers staggered DiD in detail, and wanted to apply the methods to a real policy question.
+  I landed on handheld device bans. The policy seems obviously effective on its face, has been
+  adopted by states at different times over the past two decades, and has a surprisingly contested
+  empirical literature.
+</p>
+<p>
+  Most U.S. states have banned handheld device use while driving, but the enforcement mechanism
+  varies. A <em>primary enforcement</em> law lets officers stop drivers solely for device use; a
+  <em>secondary enforcement</em> law only allows a citation after stopping for something else.
+  Primary enforcement should deter more, but several studies (HLDI 2010; Bhargava &amp; Pathania
+  2013) have found little to no effect on crash rates. Others (Abouk &amp; Adams 2013) find
+  significant reductions. The literature is mixed.
+</p>
+<p>
+  I use the staggered rollout of primary enforcement laws across states from 2011&ndash;2021 as a
+  natural experiment, following the Mixtape&apos;s DiD chapters for the TWFE baseline and Goodman-Bacon decomposition, then
+  turning to Callaway &amp; Sant&apos;Anna (2021) as the robust alternative for staggered adoption.
+</p>
+
+<h2>The methodological challenge</h2>
+<p>
+  The standard approach, two-way fixed effects (TWFE), can be biased when treatment effects are
+  heterogeneous across cohorts or time. Goodman-Bacon (2021) showed that TWFE is a weighted
+  average of <em>all possible</em> 2&times;2 DiD comparisons, including "forbidden" ones that use
+  already-treated units as controls. With 10 treatment cohorts spanning a decade, that&apos;s a real concern.
+</p>
+<p>
+  To address this, I implement three layers of analysis:
+</p>
+<ul>
+  <li><strong>Baseline TWFE</strong> for reference and comparability with the existing literature</li>
+  <li><strong>Goodman-Bacon decomposition</strong> to diagnose whether TWFE is likely biased here</li>
+  <li><strong>Callaway &amp; Sant&apos;Anna (2021)</strong>, which only compares each cohort against
+      never-treated states and avoids the forbidden comparisons problem</li>
+</ul>
+
+<h2>Data</h2>
+<p>
+  The panel covers <strong>50 states and Washington, DC</strong> over <strong>13 years</strong> (2010&ndash;2022),
+  yielding 663 state-year observations.
+</p>
+<ul>
+  <li><strong>Outcome:</strong> Fatalities per 100 million VMT, which controls for differences in
+      driving exposure across states and time</li>
+  <li><strong>Traffic fatalities:</strong> FARS (NHTSA), annual state-level counts</li>
+  <li><strong>VMT:</strong> FHWA Highway Statistics (VM-2 table), downloaded via data.gov</li>
+  <li><strong>Law dates:</strong> IIHS and GHSA, effective dates of primary enforcement bans</li>
+</ul>

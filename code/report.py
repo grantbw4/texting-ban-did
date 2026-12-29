@@ -135,22 +135,19 @@ ax.axis("off")
 fig.savefig(docs/"adoption.png",bbox_inches="tight",dpi=160)
 def interval(value,error):
     return f"{value:+.3f} ({value-1.96*error:+.3f} to {value+1.96*error:+.3f})"
-html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Do handheld device bans save lives?</title><link rel="stylesheet" href="article.css"><main>
-<nav><a href="https://www.grantbradywilliams.com/projects">← Grant Williams · Portfolio</a><a href="https://github.com/grantbw4/texting-ban-did">View code ↗</a></nav>
-<h1>Do handheld device bans save lives?</h1><div class="meta">Grant Brady Williams · Updated December 28, 2026</div>
-<p class="lead">I estimated a change of {att:+.3f} deaths per 100 million miles driven. The 95% interval runs from {att-1.96*se:+.3f} to {att+1.96*se:+.3f}. These data leave room for both a reduction and an increase.</p>
-<p>Reading <i>Freakonomics</i> got me interested in what happens when states change their laws at different times. I wanted to try the idea on a question that comes up every time I see someone texting behind the wheel.</p>
+html = (root / "code/report-template.html").read_text() + f"""<h2>Results</h2>
+<div class="callout"><p><strong>Estimated change:</strong> {att:+.3f} deaths per 100 million miles driven (95% CI {att-1.96*se:+.3f} to {att+1.96*se:+.3f}). The interval includes both reductions and increases.</p></div>
 <p>A primary enforcement law lets an officer pull someone over solely for using a handheld device. I compared changes in deaths per mile in the {sum(g<9999)} states that adopted one with changes in the {sum(g==9999)} states without one during 2010–2022.</p>
-<h2>When did the laws take effect?</h2><figure><img src="adoption.png" alt="State tiles showing the year each primary ban took effect"><figcaption>Green marks new adopters. Gray marks controls. Orange marks five jurisdictions already treated at baseline, excluded from estimation. <a href="https://github.com/grantbw4/texting-ban-did/blob/main/data/raw/law_dates.csv">Dates by state</a></figcaption></figure>
-<h2>What changed after adoption?</h2><figure><img src="effects.png" alt="Estimated changes with simultaneous intervals relative to the year before adoption"><figcaption>Each dot compares adopting states with controls relative to year −1. Bars are simultaneous 95% bands. At +5 years, {dyn.states.iloc[-1]} adopting states still contribute.</figcaption></figure>
+<h2>When did the laws take effect?</h2><figure class="plot-single"><img src="adoption.png" alt="State tiles showing the year each primary ban took effect"><figcaption>Green marks new adopters. Gray marks controls. Orange marks five jurisdictions already treated at baseline, excluded from estimation. <a href="https://github.com/grantbw4/texting-ban-did/blob/main/data/raw/law_dates.csv">Dates by state</a></figcaption></figure>
+<h2>What changed after adoption?</h2><figure class="plot-single"><img src="effects.png" alt="Estimated changes with simultaneous intervals relative to the year before adoption"><figcaption>Each dot compares adopting states with controls relative to year −1. Bars are simultaneous 95% bands. At +5 years, {dyn.states.iloc[-1]} adopting states still contribute.</figcaption></figure>
 <p>A law that starts in October gets just three months to affect that year’s numbers. Dropping partial years and starting with the first full calendar year gives {interval(full_att,np.linalg.norm(full_if))}, with the 95% interval in parentheses.</p>
 <p>These are all traffic deaths. Even a substantial change in phone-related crashes could be hard to see in the overall rate. Changes in enforcement, other safety laws and pandemic-era driving patterns could also move the two groups differently.</p>
 <details><summary>Estimation, uncertainty and data sources</summary>
 <p>I used NHTSA FARS deaths, FHWA VM-2 mileage and a hand-coded IIHS/GHSA law calendar. The full panel has {rates.size} observations. The estimation sample has {y.size}.</p>
 <p>Following <a href="https://bcallaway11.github.io/did/">Callaway and Sant’Anna</a>, I compare each adoption cohort to never-treated controls using the year before adoption as baseline. Each observed treated state-year has equal weight. I aggregate influence contributions within state, including shared controls. The chart uses 9,999 Gaussian multiplier draws. Small cohorts limit precision.</p>
 <p>The two-way fixed effects estimate is {interval(twfe.params.iloc[0],twfe.std_errors.iloc[0])}. Later versus earlier comparisons account for {weights['Later vs earlier']:.1%} of the decomposition. A joint test of four pre-treatment leads using the full state-clustered covariance gives χ² = {wald:.2f}, p = {p:.3f}. Pre-trends could still differ.</p>
-<div class="scroll">{dyn.round(3).to_html(index=False,border=0)}</div></details>
-<small>Revision · I removed always-treated jurisdictions, corrected comparison weights and accounted for dependence across years. This replaces the earlier uncertainty estimates.</small></main></html>"""
+<div class="table-wrap">{dyn.round(3).to_html(index=False,border=0)}</div></details>
+<small>Revision · I removed always-treated jurisdictions, corrected comparison weights and accounted for dependence across years. This replaces the earlier uncertainty estimates.</small>
+""" + (root / "code/report-footer.html").read_text()
 (docs/"index.html").write_text(html)
 print(att,se,full_att,p,weights)
